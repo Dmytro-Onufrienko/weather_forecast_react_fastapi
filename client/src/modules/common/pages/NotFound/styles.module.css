@@ -1,0 +1,18 @@
+.notFoundContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  font-family: Arial, sans-serif;
+}
+
+.FOF {
+  font-size: 6rem;
+  margin: 0;
+}
+
+.NF {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}

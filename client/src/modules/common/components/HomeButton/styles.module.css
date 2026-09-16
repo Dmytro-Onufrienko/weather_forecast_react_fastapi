@@ -1,0 +1,21 @@
+.logo_link
+.logo_image {
+  padding: 0 !important;
+}
+
+.logo_link
+.logo_image {
+  margin: 0;
+}
+
+.logo_image {
+  width: 32px;
+  height: 32px;
+}
+
+.homeButton {
+  padding: 0;
+  margin: 5px;
+  width: 32px;
+  display: inline-block;
+}

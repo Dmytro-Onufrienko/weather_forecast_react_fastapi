@@ -1,0 +1,33 @@
+@media screen and (min-width: 950px) {
+  .container {
+    max-width: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+  }
+}
+
+
+.container {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+}
+
+.weatherCard {
+  background-color: rgba(255, 228, 196, 0.781);
+  border: 1px solid rgb(63, 76, 255);
+  box-shadow: -0.5px -0.5px 2px #6f95b6, 0.5px 0.5px 2px #6f95b6;
+  height: fit-content;
+  
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.noCity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,18 @@
+.header {
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+@media screen and (max-width: 450px) {
+  .header {
+    padding: 0 10px !important;
+  }
+}
+
+.button {
+  display: flex;
+  align-items: center
+}

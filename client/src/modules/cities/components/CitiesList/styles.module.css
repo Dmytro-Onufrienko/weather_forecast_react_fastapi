@@ -1,0 +1,52 @@
+.radioList {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.icon {
+  width: 15px;
+  vertical-align: -0.125em;
+}
+@media screen and (min-width: 1060px) {
+  .container {
+    margin-left: 5px;
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(255, 228, 196, 0.781);
+  border: 1px solid #0a5194d8;
+  border-radius: 5px;
+  float: left;
+  padding: 15px;
+  height: fit-content;
+  max-height: 495px;
+  width: 270px;
+  text-align: center;
+}
+
+.headerLocal {
+  font-size: 20px;
+  border-radius: 6px;
+  width: fit-content;
+  padding: 5px 10px;
+}
+
+.mobileContainer {
+  display: inline-block;
+  margin: 0 5px;
+}
+
+.heartIcon {
+  position: relative;
+  left: -7px;
+}
+
+.menu {
+  background-color: rgb(255, 228, 196) !important;
+  height: 100vh !important;
+}

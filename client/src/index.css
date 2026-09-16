@@ -1,0 +1,75 @@
+
+/* Reset */
+*{
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+*,*:before,*:after{
+	-moz-box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+}
+:focus,:active{outline: none;}
+a:focus,a:active{outline: none;}
+
+nav,footer,header,aside{display: block;}
+
+html,body{
+	height: 100%;
+	width: 100%;
+	font-size: 100%;
+	line-height: 1;
+	font-size: 14px;
+	-ms-text-size-adjust: 100%;
+	-moz-text-size-adjust: 100%;
+	-webkit-text-size-adjust: 100%;
+	background-color: #eef2f6;
+}
+input,button,textarea{font-family:inherit;}
+
+input::-ms-clear{display: none;}
+button{cursor: pointer;}
+button::-moz-focus-inner {padding:0;border:0;}
+a, a:visited{text-decoration: none;}
+a:hover{text-decoration: none;}
+ul li{list-style: none;}
+img{vertical-align: top;}
+
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight: 400;}
+/*--------------------*/
+
+
+.ant-segmented {
+  background: rgba(97, 150, 255, 0.623);
+	border: 1px solid bisque;
+}
+
+:where(.css-dev-only-do-not-override-12upa3x).ant-segmented {
+	padding: 0;
+}
+:where(.css-dev-only-do-not-override-12upa3x).ant-segmented .ant-segmented-item-selected {
+  background: bisque;
+}
+
+:where(.css-dev-only-do-not-override-12upa3x).ant-segmented .ant-segmented-thumb {
+  background: bisque;
+}
+
+:where(.css-dev-only-do-not-override-12upa3x).ant-radio-button-wrapper:first-child {
+	margin: 1px 0;
+	border-radius: 6px;
+}
+
+:where(.css-dev-only-do-not-override-12upa3x).ant-form-item {
+	margin-bottom: 18px;
+}
+
+:where(.css-dev-only-do-not-override-12upa3x).ant-spin .ant-spin-dot-item {
+	background-color: #ffa600;
+}
+@media screen and (max-width: 700px) {
+	:where(.css-dev-only-do-not-override-12upa3x).ant-segmented.ant-segmented-lg .ant-segmented-item-label {
+		padding: 0 8px;
+	}
+}

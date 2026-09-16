@@ -1,0 +1,20 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  /* Without cover/no-repeat the photo tiled and left visible seams. */
+  background-image: linear-gradient(rgba(0, 21, 41, 0.32), rgba(0, 21, 41, 0.32)),
+    url('/images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.outlet {
+  /* Was flex: '1' - quoted values are invalid in CSS, so the rule was dropped
+     and the footer was never pushed to the bottom. Layout of the pages
+     themselves is left to the pages. */
+  flex: 1;
+}

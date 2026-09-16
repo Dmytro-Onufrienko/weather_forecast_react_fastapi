@@ -1,0 +1,10 @@
+.error {
+  color: red;
+  font-size: 12px;
+  padding: 3px 0 0 15px;
+  text-align: left;
+}
+
+.formItem {
+  height: 80px;
+}

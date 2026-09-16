@@ -1,0 +1,13 @@
+.removeCity {
+  background-color: #ff0a0adc;
+  color: rgb(255, 246, 196);
+}
+
+.icon {
+  width: 15px;
+  vertical-align: -0.125em;
+}
+
+.button {
+  float: inline-end;
+}

@@ -1,0 +1,47 @@
+.icon {
+  width: 15px;
+  vertical-align: -0.125em;
+}
+
+.hour {
+  margin: 5px;
+}
+
+.icons,
+.card {
+  font-size: 15px;
+  text-align: center;
+}
+
+.icons {
+  float: left;
+  padding: 15px 3px;
+  border-right: 1px solid bisque;
+  margin-right: 2px;
+}
+
+.card {
+  width: 78px;
+  padding: 15px 0;
+}
+
+
+.extra {
+  text-align: center;
+  padding-left: 8px;
+}
+
+.weatherIconContainer {
+  display: flex;
+  height: 60px;
+  align-items: center;
+  justify-content: center;
+}
+
+.weatherIcon {
+  width: 60px;
+}
+
+.noData {
+  text-align: center;
+}

@@ -1,0 +1,75 @@
+name: weather-forecast
+
+services:
+  client:
+    build: ./client
+    container_name: weather-client
+    restart: unless-stopped
+    ports:
+      - "${CLIENT_PORT:-5173}:5173"
+    volumes:
+      - ./client:/app
+      # Anonymous volume keeps the image's node_modules: without it the bind
+      # mount would hide the directory and vite would find no dependencies.
+      - /app/node_modules
+    depends_on:
+      - server
+
+  server:
+    build: ./server
+    container_name: weather-server
+    restart: unless-stopped
+    env_file:
+      - ./server/.env
+    environment:
+      DB_HOST: postgres
+      REDIS_HOST: redis
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ./server:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: weather-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-hokage}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-hokage}
+      POSTGRES_DB: ${DB_NAME:-weather}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-hokage} -d ${DB_NAME:-weather}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    mem_limit: 1g
+
+  redis:
+    image: redis:7-alpine
+    container_name: weather-redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1", "--appendonly", "no"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 256m
+
+volumes:
+  postgres_data:
+  redis_data:

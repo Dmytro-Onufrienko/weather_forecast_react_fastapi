@@ -1,0 +1,31 @@
+/* Shared shell for the login and registration pages, so the two read as one
+   product and the card styling is not written twice. */
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 3rem 1.5rem;
+}
+
+.card {
+  --ink: #001529;
+  --ink-soft: #3d566e;
+  /* Barely off-opaque: the sky behind shows through just enough to notice. */
+  --paper: rgba(255, 255, 255, 0.85);
+  --line: #dbe3ea;
+  --accent: #ffa600;
+
+  width: min(420px, 100%);
+  padding: 2.75rem 2.5rem 2.25rem;
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(0, 21, 41, 0.22);
+}
+
+@media screen and (max-width: 450px) {
+  .card {
+    padding: 2rem 1.5rem 1.75rem;
+  }
+}

@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Python virtualenv left over at the repo root; the real one lives in server/
+.venv/
+
+# IDE
+.idea/

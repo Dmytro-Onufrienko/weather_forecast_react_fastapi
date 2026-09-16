@@ -1,0 +1,29 @@
+{
+  // Used when server/ is opened as the workspace root: .venv sits right here
+  // and `src` is a top-level package, so no extraPaths are needed.
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+
+  // Pylance indexes third-party packages one level deep by default, so symbols
+  // that live in submodules are never offered as auto-imports. AsyncSession
+  // sits in sqlalchemy.ext.asyncio, which is three levels down.
+  "python.analysis.packageIndexDepths": [
+    { "name": "sqlalchemy", "depth": 4, "includeAllSymbols": true },
+    { "name": "fastapi", "depth": 3, "includeAllSymbols": true },
+    { "name": "pydantic", "depth": 3, "includeAllSymbols": true },
+    { "name": "pydantic_settings", "depth": 3, "includeAllSymbols": true },
+    { "name": "alembic", "depth": 3, "includeAllSymbols": true },
+    { "name": "redis", "depth": 3, "includeAllSymbols": true },
+    { "name": "argon2", "depth": 3, "includeAllSymbols": true },
+    { "name": "jwt", "depth": 3, "includeAllSymbols": true }
+  ],
+
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  }
+}

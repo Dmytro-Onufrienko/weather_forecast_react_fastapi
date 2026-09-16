@@ -1,0 +1,93 @@
+.mainTemp{
+  font-size: 40px;
+  display: inline-block;
+}
+.paragraph {
+  font-size: 16px;
+}
+
+.cityName {
+  width: 100%;
+  font-size: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.container {
+  min-width: 250px;
+  width: fit-content;
+  background-color: #0a5194d8;
+  box-shadow: -0.5px -0.5px 1px #6f95b6, 0.5px 0.5px 1px #6f95b6;
+}
+
+.icon {
+  width: 15px;
+  vertical-align: -0.125em;
+  margin-right: 3px;
+}
+
+.weatherIcon {
+  width: 70px;
+  display: inline-block;
+  margin-bottom: -10px;
+}
+
+
+.cardBody {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.currentWeather {
+  display: inline-block;
+  margin: 5px;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #4a74ffe3;
+  border: 1px solid #4a74ff;
+  box-shadow: -0.5px -0.5px 1.5px #2c50c9, 0.5px 0.5px 1px #2c50c9;
+}
+
+.extra {
+  min-width: 140px;
+  text-align: right;
+}
+
+.description {
+  width: 100%;
+  font-size: 13px;
+  padding-left: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media screen and (max-width: 950px) {
+  .currentWeather {
+    min-height: 165px;
+    width: 356px;
+    min-width: 228px;
+    height: 200px;
+  }
+}
+
+@media screen and (min-width: 950px) {
+  .cardBody {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 5px;
+  }
+
+  .currentWeather {
+    height: 300px;
+    width: 230px;
+  }
+
+  .extra {
+    text-align: left;
+  }
+}
