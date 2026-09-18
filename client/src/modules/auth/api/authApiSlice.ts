@@ -14,7 +14,7 @@ export const authApiSlice = apiSlice.injectEndpoints({
       }),
       onQueryStarted: async (_, { dispatch, queryFulfilled }) => {
         await queryFulfilled;
-        dispatch(userApiSlice.endpoints.getUser.initiate());
+        dispatch(userApiSlice.endpoints.getUser.initiate(undefined, { subscribe: false }));
       },
     }),
     registerRequest: builder.mutation<void, Credentials>({
@@ -31,8 +31,13 @@ export const authApiSlice = apiSlice.injectEndpoints({
         credentials: 'include',
       }),
       invalidatesTags: () => [API_TAGS.USER],
-      onQueryStarted: async (_, { dispatch }) => {
-        dispatch(apiSlice.util.resetApiState());
+      onQueryStarted: async (_, { dispatch, queryFulfilled }) => {
+        try {
+          await queryFulfilled;
+          dispatch(apiSlice.util.resetApiState());
+        } catch(e: any) {
+          throw new Error(e)
+        }
       }
     })
   }),
