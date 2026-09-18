@@ -3,9 +3,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 # Registers every model: relationships refer to each other by name and fail
 # to resolve unless all mapped classes have been imported.
-import src.models
+import src.models  # noqa: F401
 from src.core.config import settings
 from src.modules.auth.router import router as auth_router
+from src.modules.user.router import router as user_router
 
 
 def create_app() -> FastAPI:
@@ -20,6 +21,7 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(auth_router)
+    app.include_router(user_router)
 
     @app.get("/health")
     async def health() -> dict[str, str]:
