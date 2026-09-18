@@ -1,42 +1,42 @@
 # API contract
 
-Опис ендпоінтів, які очікує клієнт (`client/`). Референсна реалізація — `server-deprecated/`
-(NestJS). Будь-який новий бекенд (FastAPI, Django, що завгодно) має віддавати рівно це.
+The endpoints the client (`client/`) expects. The reference implementation is `server-deprecated/`
+(NestJS). Any new backend — FastAPI, Django, anything else — must serve exactly this.
 
-Base URL клієнт бере з `VITE_BASE_URL`. Усі запити йдуть з `credentials: "include"`,
-тож CORS має бути з `allow_credentials` і конкретним origin (не `*`).
+The client reads the base URL from `VITE_BASE_URL`. Every request is sent with
+`credentials: "include"`, so CORS needs `allow_credentials` and an explicit origin (not `*`).
 
 ---
 
-## Автентифікація
+## Authentication
 
-Токенів у тілі відповіді немає — вони в куках. `/auth/login` і `/auth/refresh-token`
-виставляють три куки:
+Tokens never appear in a response body — they live in cookies. `/auth/login` and
+`/auth/refresh-token` set two cookies:
 
-| Кука | Прапорці | Призначення |
+| Cookie | Flags | Purpose |
 |---|---|---|
-| `accessToken` | httpOnly, secure, sameSite | JWT доступу |
-| `refreshToken` | httpOnly, secure, sameSite | JWT оновлення |
-| `loggedIn` | **не** httpOnly | прапорець для клієнта, `true` / `false` |
+| `accessToken` | httpOnly, secure, sameSite | access JWT |
+| `refreshToken` | httpOnly, secure, sameSite | refresh JWT |
 
-`/auth/logout` виставляє ті самі куки порожніми і `loggedIn=false`.
+`/auth/logout` deletes both. (The old Nest server also set `loggedIn`, but the client never reads it.)
 
-JWT payload: `userId`, `exp`, `aud`, `iss`. У refresh-токені додатково `refreshTokenId` (uuid),
-який зберігається в Redis — це дозволяє інвалідувати сесію на логауті.
+JWT claims: `sub` (user id), `type` (`access` / `refresh`), `exp`, `aud`, `iss`. The refresh token
+also carries `jti` (uuid), stored in Redis: that is what lets logout revoke a session.
+A refresh token is single-use, and the `type` claim stops it from passing as an access token.
 
-Захищені ендпоінти читають `accessToken` з куки. Помилка — 401.
+Protected endpoints read `accessToken` from the cookie. Failure → 401.
 
 ---
 
-## Ендпоінти
+## Endpoints
 
-| Метод | Шлях | Auth | Вхід | Вихід |
+| Method | Path | Auth | Input | Output |
 |---|---|---|---|---|
 | POST | `/user` | — | `{email, password}` | 201 |
 | GET | `/user` | ✓ | — | `User` |
-| POST | `/auth/login` | — | `{email, password}` | **200** + куки |
-| POST | `/auth/logout` | — | кука `refreshToken` | 200 + порожні куки |
-| POST | `/auth/refresh-token` | — | кука `refreshToken` | **200** + куки |
+| POST | `/auth/login` | — | `{email, password}` | **200** + cookies |
+| POST | `/auth/logout` | — | `refreshToken` cookie | 200, cookies cleared |
+| POST | `/auth/refresh-token` | — | `refreshToken` cookie | **200** + cookies |
 | GET | `/user/cities` | ✓ | — | `City[]` |
 | GET | `/cities?prefix=&limit=` | ✓ | query | `City[]` |
 | POST | `/cities/add` | ✓ | `{cityId}` | 200 |
@@ -44,38 +44,37 @@ JWT payload: `userId`, `exp`, `aud`, `iss`. У refresh-токені додатк
 | GET | `/weather/current/{cityId}` | ✓ | — | `WeatherData` |
 | GET | `/weather/hourly/{cityId}` | ✓ | — | `Forecast` |
 
-### Деталі
+### Details
 
-**POST `/user`** — реєстрація. `email` валідний, `password` мінімум 6 символів.
-Email зайнятий → 400. Пароль хешується (argon2), у відповідь ніколи не потрапляє.
+**POST `/user`** — sign-up. `email` must be valid, `password` at least 6 characters.
+Email taken → 400. The password is hashed (argon2) and never appears in a response.
 
-**POST `/auth/login`** — статус саме **200**, не 201. При невдачі 401 з текстом
-рівно `Email or password are incorrect!` (див. «Три пастки» нижче).
+**POST `/auth/login`** — status must be **200**, not 201. On failure: 401 with the text
+exactly `Email or password are incorrect!` (see "Three traps" below).
 
-**POST `/auth/refresh-token`** — статус саме **200**. Клієнт перевіряє
-`response.status === 200`, а не тіло. Старий `refreshTokenId` інвалідується,
-видається нова пара.
+**POST `/auth/refresh-token`** — status must be **200**. The client checks
+`response.status === 200`, not the body. The old refresh token is revoked and a new pair issued.
 
-**GET `/cities`** — `limit` за замовчуванням 10. Пошук міст за префіксом через Open-Meteo Geocoding
-(`https://geocoding-api.open-meteo.com/v1/search?name=&count=`, ключ не потрібен).
-Порожній `prefix` → порожній масив. Відповідь не персиститься — у базу місто
-потрапляє лише коли користувач його додав.
+**GET `/cities`** — `limit` defaults to 10. Prefix search via Open-Meteo Geocoding
+(`https://geocoding-api.open-meteo.com/v1/search?name=&count=`, no key needed).
+Empty `prefix` → empty array. Nothing is persisted: a city reaches the database
+only once a user adds it.
 
-Особливості Open-Meteo: коли нічого не знайдено, ключа `results` у відповіді **немає
-взагалі** (не порожній масив); запити з 1 символу нічого не повертають.
+Open-Meteo quirks: when nothing matches, the response has **no `results` key at all**
+(not an empty array); 1-character queries return nothing.
 
-**POST `/cities/add`** — тіло `{cityId}`, де `cityId` — це `geonamesId` (число з Open-Meteo).
-Місто створюється в базі, якщо його там ще немає, і лінкується до користувача
-через `user_city`. Ліміт — 10 міст на користувача (клієнт показує `Favorites n/10` і ховає кнопку Add на 10).
+**POST `/cities/add`** — body `{cityId}`, where `cityId` is the `geonamesId` (a number from Open-Meteo).
+The city is created in the database if missing, then linked to the user through `user_city`.
+Limit: 10 cities per user (the client shows `Favorites n/10` and hides the Add button at 10).
 
-**PUT `/cities/remove`** — саме PUT, не DELETE. Прибирає лише зв'язок, місто лишається.
+**PUT `/cities/remove`** — PUT, not DELETE. Removes only the link; the city stays.
 
-**GET `/weather/*`** — `cityId` тут теж `geonamesId`. Дані з OpenWeather 2.5 по lat/lon
-(`/data/2.5/weather` і `/data/2.5/forecast`), результат кешується в Redis.
+**GET `/weather/*`** — `cityId` is the `geonamesId` here too. Data comes from OpenWeather 2.5
+by lat/lon (`/data/2.5/weather` and `/data/2.5/forecast`) and is cached in Redis.
 
 ---
 
-## Моделі
+## Models
 
 ```
 City        { id, geonamesId, name, country, countryCode,
@@ -86,28 +85,26 @@ WeatherData { weather, icon, temperature, feelsLike, humidity,
 Forecast    { weatherForecast: WeatherData[], updatedAt, city }
 ```
 
-`id` усіх сутностей — **UUID**. Зовнішній `geonamesId` зберігається окремим полем і
-ніколи не є первинним ключем: використовувати чужий id як свій — антипатерн.
+Every entity's `id` is a **UUID**. The external `geonamesId` is stored as a separate field and
+is never the primary key: using someone else's id as your own is an antipattern.
 
-`latitude` / `longitude` — числа. `password` у відповідях відсутній завжди.
+`latitude` / `longitude` are numbers. `password` is never present in a response.
 
 ---
 
-## Три пастки, на яких клієнт ламається
+## Three traps that break the client
 
-1. **camelCase у відповідях.** Python пише `snake_case` — потрібен автоматичний
-   перейменувач на серіалізації (Pydantic `alias_generator=to_camel` /
-   DRF-серіалізатор з camelCase-рендерером).
+1. **camelCase in responses.** Python writes `snake_case`, so serialization needs an automatic
+   renamer (Pydantic `alias_generator=to_camel` / a DRF camelCase renderer).
 
-2. **Поле `hour` сервер не шле.** Клієнт додає його сам у `parseDaylieForecast`.
+2. **The server does not send `hour`.** The client adds it itself in `parseDaylieForecast`.
 
-3. **Текст помилки логіну.** 401 має нести рядок рівно `Email or password are incorrect!`.
-   Клієнт порівнює його буквально: якщо збігся — показує помилку, якщо ні — вважає,
-   що протух access-токен, і йде на `/auth/refresh-token`. Інший текст → нескінченний
-   цикл рефрешу.
+3. **The login error text.** The 401 must carry exactly `Email or password are incorrect!`.
+   The client compares it literally: on a match it shows the error; otherwise it assumes the
+   access token expired and calls `/auth/refresh-token`. Any other text → an endless refresh loop.
 
-Клієнт читає повідомлення про помилку і з `{message}` (Nest), і з `{detail}` (FastAPI) —
-див. `client/src/store/baseApiSlice.ts`. Django REST з `{detail}` теж підходить.
+The client reads the error message from both `{message}` (Nest) and `{detail}` (FastAPI) —
+see `client/src/store/baseApiSlice.ts`. Django REST's `{detail}` works too.
 
 ---
 
@@ -118,18 +115,18 @@ DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD, DB_NAME
 REDIS_HOST, REDIS_PORT
 JWT_SECRET, JWT_AUDIENCE, JWT_ISSUER, JWT_TTL, JWT_REFRESH_TTL
 OPEN_WEATHER_API_KEY
-CORS_ORIGINS
+CORS_ORIGIN
 ```
 
-`JWT_TTL` / `JWT_REFRESH_TTL` — у секундах.
+`JWT_TTL` / `JWT_REFRESH_TTL` are in seconds.
 
 ---
 
-## Що на клієнті ще не приведено до UUID
+## Client code not yet moved to UUIDs
 
-Було вирішено після того, як клієнт уже написали, тож лишилось:
+This was decided after the client was written, so what remains:
 
-- `IUser.id` і `ICity.id` — досі `number`, мають стати `string`
-- `citiesApi`: `addCity` шле `city.id`, має слати `city.geonamesId`
-- `CurrentWeatherCard` / `HourlyWeather` — запитувати по `geonamesId`
-- `AddCityButton` / `CitiesRadioGroup` — порівнювати по `geonamesId`
+- `IUser.id` and `ICity.id` — still `number`, must become `string`
+- `citiesApi`: `addCity` sends `city.id`, must send `city.geonamesId`
+- `CurrentWeatherCard` / `HourlyWeather` — query by `geonamesId`
+- `AddCityButton` / `CitiesRadioGroup` — compare by `geonamesId`
