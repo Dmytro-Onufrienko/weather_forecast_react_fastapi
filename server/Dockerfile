@@ -1,5 +1,5 @@
 # Official uv image: uv plus a pinned CPython, nothing else to install.
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS base
 
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -20,5 +20,12 @@ RUN uv sync --frozen --no-install-project --no-dev
 COPY . .
 
 EXPOSE 8000
+
+FROM base AS prod
+
+CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4", "--proxy-headers", "--forwarded-allow-ips", "*"]
+
+# Last stage on purpose: a build with no target gets dev.
+FROM base AS dev
 
 CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]

@@ -1,0 +1,45 @@
+# Start: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+name: weather-forecast
+
+services:
+  client:
+    build:
+      context: ./client
+      target: prod
+      args:
+        # Baked into the bundle at build time, so a change needs a rebuild.
+        VITE_BASE_URL: ${VITE_BASE_URL:-https://alit-home.serveousercontent.com/weather/api}
+        BASE_PATH: ${BASE_PATH:-/weather/}
+    environment:
+      BASE_PATH: ${BASE_PATH:-/weather/}
+    # The dev bind mount would hide the built bundle.
+    volumes: !reset []
+    # !override, not a plain list: ports are appended to the base ones otherwise.
+    ports: !override
+      - "${BIND_IP:-127.0.0.1}:${CLIENT_PORT:-5173}:80"
+
+  server:
+    build:
+      context: ./server
+      target: prod
+    env_file: !override
+      - ./server/.env.prod
+    environment:
+      DB_HOST: postgres
+      REDIS_HOST: redis
+      # Same variables the postgres service is created with, so they cannot drift.
+      DB_USERNAME: ${DB_USERNAME:-hokage}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      DB_NAME: ${DB_NAME:-weather}
+    volumes: !reset []
+    # Bound to BIND_IP only: the reverse proxy is the way in. Set it to the
+    # LAN address when the proxy runs in another container.
+    ports: !override
+      - "${BIND_IP:-127.0.0.1}:${APP_PORT:-8000}:8000"
+
+  postgres:
+    # Reachable over the docker network only.
+    ports: !reset []
+
+  redis:
+    ports: !reset []

@@ -1,4 +1,5 @@
 COMPOSE     := docker compose -f ../docker-compose.yml
+COMPOSE_PROD := $(COMPOSE) -f ../docker-compose.prod.yml
 UV          := uv
 
 APP         ?= src.main:app
@@ -14,6 +15,7 @@ export PYTHONPYCACHEPREFIX := $(CACHE_DIR)/pycache
 .DEFAULT_GOAL := help
 .PHONY: help setup env deps dev up down restart logs ps \
         run migrate revision downgrade psql redis reset \
+        prod-up prod-down prod-logs prod-migrate \
         lint format typecheck check clean
 
 setup: env deps up migrate ## Set everything up: .env, dependencies, database, migrations
@@ -38,6 +40,20 @@ down: ## Stop the containers (data is kept)
 	$(COMPOSE) down
 
 restart: down up ## Restart the containers
+
+# --- production ---------------------------------------------------------------
+
+prod-up: ## Build and start the production stack (needs server/.env.prod)
+	$(COMPOSE_PROD) up -d --build
+
+prod-down: ## Stop the production stack (data is kept)
+	$(COMPOSE_PROD) down
+
+prod-logs: ## Follow the production logs
+	$(COMPOSE_PROD) logs -f --tail=100
+
+prod-migrate: ## Apply migrations inside the production server container
+	$(COMPOSE_PROD) run --rm server alembic upgrade head
 
 # --- migrations ----------------------------------------------------------------
 
