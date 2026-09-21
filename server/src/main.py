@@ -11,7 +11,7 @@ from src.modules.user.router import router as user_router
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Weather Forecast API")
+    app = FastAPI(title="Weather Forecast API", root_path=settings.root_path)
 
     app.add_middleware(
         CORSMiddleware,

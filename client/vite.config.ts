@@ -8,6 +8,8 @@ dotenv.config();
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // Public path the app is served under, e.g. /weather/ behind a reverse proxy.
+  base: process.env.BASE_PATH || '/',
   plugins: [react()],
   resolve: {
     alias: {

@@ -7,7 +7,7 @@ import UserMiddleware from "./modules/user/middlewares/UserMiddleware";
 
 const App: FC = () => {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Provider store={store}>
         <UserMiddleware>
           <MainRouter />

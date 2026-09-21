@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     app_host: str = "127.0.0.1"
     app_port: int = 8000
     cors_origin: str = "http://localhost:5173"
+    # Public path a reverse proxy serves the API under; keeps the docs and
+    # generated URLs correct when it is not the root.
+    root_path: str = ""
 
     # --- Postgres -------------------------------------------------------
     db_host: str = "localhost"
