@@ -1,0 +1,51 @@
+name: Deploy
+
+# A merged PR is a push to main too, so this covers both.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer push waits for the current one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, home]
+    env:
+      COMPOSE: docker compose -f docker-compose.yml -f docker-compose.prod.yml
+      # Secrets live on the server, outside the workspace: checkout wipes
+      # untracked files.
+      ENV_DIR: ${{ vars.ENV_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bring in env files
+        run: |
+          dir="${ENV_DIR:-$HOME/weather-forecast-env}"
+          cp "$dir/.env" .env
+          cp "$dir/server.env.prod" server/.env.prod
+
+      - name: Build
+        run: $COMPOSE build
+
+      - name: Migrate
+        run: $COMPOSE run --rm server alembic upgrade head
+
+      - name: Start
+        run: $COMPOSE up -d --remove-orphans
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 20); do
+            curl -fsS "http://$(grep -oP '^BIND_IP=\K.*' .env || echo 127.0.0.1):$(grep -oP '^APP_PORT=\K.*' .env || echo 8000)/health" && exit 0
+            sleep 3
+          done
+          $COMPOSE logs --tail=100 server
+          exit 1
+
+      - name: Prune old images
+        if: always()
+        run: docker image prune -f
