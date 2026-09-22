@@ -12,6 +12,10 @@ import { PAGE_URLS } from "@src/modules/common/constants/PageUrls";
 
 const mutex = new Mutex()
 
+// Full-page redirects bypass the router, so its basename must be added by hand.
+const withBase = (path: string): string =>
+  import.meta.env.BASE_URL.replace(/\/$/, "") + path;
+
 const baseQuery = fetchBaseQuery({
   baseUrl: ENV.VITE_BASE_URL,
   credentials: "include",
@@ -63,7 +67,7 @@ const reauth: BaseQueryFn<
     api.dispatch(actions.clearUser(null))
 
     if(!link.endsWith(PAGE_URLS.LOGIN)) {
-      window.location.href = PAGE_URLS.LOGIN
+      window.location.href = withBase(PAGE_URLS.LOGIN)
     }
 
     return await baseQuery({ url: "/auth/logout", method: "POST" }, api, {
@@ -92,7 +96,7 @@ const baseQueryWithReauth: BaseQueryFn<
   }
 
   if (isServerError && !window.location.href.endsWith(PAGE_URLS.ERROR)) {
-    window.location.href = PAGE_URLS.ERROR;
+    window.location.href = withBase(PAGE_URLS.ERROR);
   }
 
   return result;
