@@ -3,8 +3,9 @@ from uuid import UUID
 from src.modules.common.schema import CamelModel
 
 
-class CityResponse(CamelModel):
-    id: UUID
+class CitySearchResult(CamelModel):
+    """One Open-Meteo hit. Nothing is stored yet, so there is no id."""
+
     geonames_id: int
     name: str
     country: str
@@ -12,3 +13,9 @@ class CityResponse(CamelModel):
     state: str | None
     latitude: float
     longitude: float
+
+
+class CityResponse(CitySearchResult):
+    """A city that lives in our database."""
+
+    id: UUID
