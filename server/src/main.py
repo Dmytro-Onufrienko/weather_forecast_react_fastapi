@@ -7,6 +7,7 @@ import src.models  # noqa: F401
 from src.core.config import settings
 from src.modules.auth.router import router as auth_router
 from src.modules.cities.router import router as cities_router
+from src.modules.forecast.router import router as forecast_router
 from src.modules.user.router import router as user_router
 
 
@@ -24,6 +25,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router)
     app.include_router(user_router)
     app.include_router(cities_router)
+    app.include_router(forecast_router)
 
     @app.get("/health")
     async def health() -> dict[str, str]:
