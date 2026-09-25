@@ -8,7 +8,6 @@ import {
   useSetCurrentCity,
 } from "@src/modules/cities/hooks/city";
 import { FC, useEffect } from "react";
-import { Card } from "antd";
 
 const WeatherContainer: FC = () => {
   const { data: cities } = useGetUserCitiesQuery();
@@ -32,10 +31,12 @@ const WeatherContainer: FC = () => {
     </div>
   ) : (
     <div className={styles.noCity}>
-      <Card>
-        <h1>Welcome</h1>
-        <p>Search for city))</p>
-      </Card>
+      <div className={styles.welcome}>
+        <h1 className={styles.welcomeTitle}>Start with a city</h1>
+        <p className={styles.welcomeText}>
+          Search above to see today&apos;s weather and the next three days.
+        </p>
+      </div>
     </div>
   );
 };

@@ -17,7 +17,7 @@ const getDayLabel = (index: number, day: string) => {
     case 0:
       return "Today";
     case 1:
-      return "Tomrrow";
+      return "Tomorrow";
     default:
       return day;
   }

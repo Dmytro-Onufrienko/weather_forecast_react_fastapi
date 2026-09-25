@@ -1,32 +1,13 @@
-@media screen and (max-width: 500px) {
-  .cardList { 
-    overflow-x: scroll;
-    overflow-y: scroll;
-    white-space: nowrap;
-  }
-  .scrollContainer {
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-}
-
 .scrollContainer {
+  display: flex;
   overflow-x: auto;
   white-space: nowrap;
-  border-radius: 5px;
-  border: 1px solid bisque;
-  background-color: rgba(97, 150, 255, 0.623);
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-inset);
 }
 
 .cardList {
   display: flex;
-  
-}
-
-.content {
-  width: 200%;
-}
-
-.cardBody {
-  height: 335px;
 }

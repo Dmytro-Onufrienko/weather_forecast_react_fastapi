@@ -14,9 +14,8 @@ const CurrentWeatherCard: FC<CurrentWeatherCardProps> = ({city}) => {
 
   return (
     <Card
-      headStyle={{padding: "0 5px", minHeight: "45px"}}
       className={styles.currentWeather}
-      bodyStyle={{ padding: "5px" }}
+      bordered={false}
       title={city && (<>
           <h1 className={styles.cityName}>
             {city && `${city.name}`}
@@ -34,7 +33,7 @@ const CurrentWeatherCard: FC<CurrentWeatherCardProps> = ({city}) => {
         currentWeather && (
           <div className={styles.cardBody}>
             <div>
-                <h1>{format(new Date(currentWeather.weatherTime), 'iiii dd MMMM')}</h1>
+                <p className={styles.day}>{format(new Date(currentWeather.weatherTime), 'iiii dd MMMM')}</p>
                 <h1 className={styles.mainTemp}>
                   {Math.round(currentWeather.temperature as number)}°C
                   <img

@@ -1,3 +1,55 @@
+.hourlyWeather {
+  color: var(--paper);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.hourlyWeather :global(.ant-card-head) {
+  min-height: auto;
+  padding: 0.75rem 1rem;
+  color: var(--paper);
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+}
+
+.hourlyWeather :global(.ant-card-head-title),
+.hourlyWeather :global(.ant-card-extra) {
+  padding: 0;
+}
+
+.hourlyWeather :global(.ant-card-body) {
+  padding: 1rem;
+  min-height: 210px;
+}
+
+/* The day switch reads as part of the panel, not as a control dropped on it. */
+.hourlyWeather :global(.ant-segmented) {
+  padding: 2px;
+  color: var(--mist);
+  background: var(--panel-inset);
+  border: 1px solid var(--line);
+}
+
+.hourlyWeather :global(.ant-segmented-item-selected) {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.hourlyWeather :global(.ant-segmented-thumb) {
+  background: var(--accent);
+}
+
+.hourlyWeather :global(.ant-segmented-item:hover:not(.ant-segmented-item-selected)) {
+  color: var(--paper);
+}
+
+.cardBody {
+  display: flex;
+}
+
 @media screen and (max-width: 690px) {
   .hourlyWeather {
     width: 95vw;
@@ -6,36 +58,6 @@
 
 @media screen and (min-width: 690px) {
   .cardBody {
-    min-width: 660px;
-    min-height: 245px;
+    min-width: 640px;
   }
-}
-
-.container {
-  background-color: #0a5194d8;
-  box-shadow: -0.5px -0.5px 7px #6f95b6, 0.5px 0.5px 7px #6f95b6;
-  height: fit-content;
-}
-
-.table {
-  display: inline-block;
-}
-
-.cardList {
-  display: flex;
-  border-radius: 5px;
-  background-color: rgba(97, 150, 255, 0.623);
-}
-
-
-.hourlyWeather {
-  display: inline-block;
-  /* width: 648px; */
-  margin: 5px;
-  padding: 10px;
-  background-color: #4a74ffe3;
-  
-  border: 1px solid #4a74ff;
-  border-radius: 10px;
-  box-shadow: -0.5px -0.5px 1.5px #2c50c9, 0.5px 0.5px 1px #2c50c9;
 }
