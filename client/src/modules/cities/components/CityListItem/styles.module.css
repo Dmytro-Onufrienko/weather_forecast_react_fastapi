@@ -1,12 +1,15 @@
 .listItem {
   display: flex;
-  justify-content: space-between;
   width: 100%;
-  margin: 5px;
 }
 
 .city {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  color: var(--mist);
+  background: var(--panel-inset);
+  border-color: var(--line);
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
   white-space: nowrap;
@@ -15,6 +18,9 @@
 }
 
 .options {
+  color: var(--mist);
+  background: var(--panel-inset);
+  border-color: var(--line);
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }

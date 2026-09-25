@@ -1,24 +1,16 @@
-@media screen and (min-width: 950px) {
-  .container {
-    max-width: none !important;
-    display: flex !important;
-    flex-direction: row !important;
-  }
-}
-
-
 .container {
-  max-width: 700px;
   display: flex;
   flex-direction: column;
+  gap: 0.75rem;
+  max-width: 700px;
 }
 
-.weatherCard {
-  background-color: rgba(255, 228, 196, 0.781);
-  border: 1px solid rgb(63, 76, 255);
-  box-shadow: -0.5px -0.5px 2px #6f95b6, 0.5px 0.5px 2px #6f95b6;
-  height: fit-content;
-  
+@media screen and (min-width: 950px) {
+  .container {
+    max-width: none;
+    flex-direction: row;
+    align-items: stretch;
+  }
 }
 
 .wrapper {
@@ -30,4 +22,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Empty state: an invitation, not an apology. */
+.welcome {
+  max-width: 34ch;
+  padding: 1.75rem 1.5rem;
+  color: var(--paper);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.welcomeTitle {
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.4rem;
+}
+
+.welcomeText {
+  color: var(--mist);
+  line-height: 1.55;
 }

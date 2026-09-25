@@ -9,8 +9,14 @@ const CitiesList: FC = () => {
   
   return (
     <div className={styles.container}>
-      <h1 className={styles.headerLocal}>Favorites {cities.length}/10</h1>
-      <CitiesRadioGroup cities={cities} />
+      <h1 className={styles.headerLocal}>
+        Favorites <span className={styles.count}>{cities.length}/10</span>
+      </h1>
+      {cities.length === 0 ? (
+        <p className={styles.empty}>Add a city to keep its forecast one click away.</p>
+      ) : (
+        <CitiesRadioGroup cities={cities} />
+      )}
     </div>
   );
 };

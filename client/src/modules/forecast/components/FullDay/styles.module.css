@@ -1,6 +1,6 @@
 .currentDay {
   text-align: right;
-  margin: 0 5px 5px 0;
-
-  font-size: 15px;
+  font-size: 0.85rem;
+  color: var(--mist-dim);
+  font-variant-numeric: tabular-nums;
 }

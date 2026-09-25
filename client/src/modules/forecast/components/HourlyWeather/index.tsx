@@ -41,8 +41,7 @@ const HourlyWeather: FC<HourlyWeatherProps> = ({ city }) => {
   return (
     <Card
       className={styles.hourlyWeather}
-      headStyle={{ padding: "0" }}
-      bodyStyle={{ padding: "0", minHeight: "210px" }}
+      bordered={false}
       title={isLoading || isFetching ? (
           <LoadingSpiner />
         ) : (

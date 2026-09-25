@@ -1,47 +1,63 @@
+.icons,
+.card {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The row legend: icons naming what each line of numbers is. */
+.icons {
+  padding: 0.75rem 0.5rem;
+  border-right: 1px solid var(--line);
+}
+
 .icon {
   width: 15px;
   vertical-align: -0.125em;
-}
-
-.hour {
-  margin: 5px;
-}
-
-.icons,
-.card {
-  font-size: 15px;
-  text-align: center;
-}
-
-.icons {
-  float: left;
-  padding: 15px 3px;
-  border-right: 1px solid bisque;
-  margin-right: 2px;
+  opacity: 0.75;
 }
 
 .card {
   width: 78px;
-  padding: 15px 0;
+  padding: 0.75rem 0;
 }
 
+/* Hours the three-hourly forecast does not cover stay quiet. */
+.noData {
+  text-align: center;
+  color: var(--mist-dim);
+}
 
 .extra {
   text-align: center;
-  padding-left: 8px;
+}
+
+.hour {
+  font-size: 0.85rem;
+  color: var(--mist-dim);
+  margin-bottom: 0.35rem;
+}
+
+.paragraph {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--mist);
+  line-height: 1.6;
+}
+
+/* Temperature leads each column. */
+.extra .paragraph:first-child {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--paper);
 }
 
 .weatherIconContainer {
   display: flex;
-  height: 60px;
+  height: 52px;
   align-items: center;
   justify-content: center;
 }
 
 .weatherIcon {
-  width: 60px;
-}
-
-.noData {
-  text-align: center;
+  width: 52px;
 }

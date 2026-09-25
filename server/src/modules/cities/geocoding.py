@@ -32,9 +32,6 @@ async def get(geonames_id: int) -> CitySearchResult | None:
 
 
 async def search(prefix: str, limit: int) -> list[CitySearchResult]:
-    """Prefix search through Open-Meteo geocoding. Needs no API key."""
-    # ponytail: a client per call. Results are cached in Redis, so this is rare;
-    # share one via lifespan once the forecast module needs it too.
     async with httpx.AsyncClient(timeout=5) as client:
         response = await client.get(
             f"{settings.geocoding_api_link}/search",
@@ -42,5 +39,4 @@ async def search(prefix: str, limit: int) -> list[CitySearchResult]:
         )
     response.raise_for_status()
 
-    # No match at all means the key is absent, not an empty list.
     return [_to_result(hit) for hit in response.json().get("results", [])]
