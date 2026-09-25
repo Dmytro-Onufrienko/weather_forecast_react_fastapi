@@ -15,7 +15,7 @@ const CitiesRadioGroup: FC<CitiesListProps> = ({ cities, onCityChange }) => {
 
   const checkIfCurrentCityInFavorites = () => {
     const newValue: number = cities.reduce((acc, city, index) => {
-      return city.id === currentCity?.id ? index : acc;
+      return city.geonamesId === currentCity?.geonamesId ? index : acc;
     }, NaN);
     setValue(newValue);
   };

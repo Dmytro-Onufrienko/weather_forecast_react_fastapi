@@ -1,7 +1,7 @@
 import { ICity } from "@cities/interfaces/ICity";
 
 export interface IUser {
-  id: number;
+  id: string;
   email: string;
   cities: ICity[]
 }

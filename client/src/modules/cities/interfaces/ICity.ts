@@ -1,6 +1,6 @@
 import { IBaseEntity } from '@common/interfaces/IBaseEntity'
 
-export interface ICity extends IBaseEntity {
+export interface ICity extends Partial<IBaseEntity> {
   /**
    * GeoNames id, as returned by the Open-Meteo geocoding API. It is also the
    * primary key of the city on the backend, so it is what `cityId` refers to
@@ -14,7 +14,8 @@ export interface ICity extends IBaseEntity {
 
   countryCode: string;
 
-  state: string;
+  /** Open-Meteo has no region for some places. */
+  state: string | null;
 
   longitude: number;
 

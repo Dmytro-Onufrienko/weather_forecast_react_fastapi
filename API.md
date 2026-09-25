@@ -122,11 +122,11 @@ CORS_ORIGIN
 
 ---
 
-## Client code not yet moved to UUIDs
+## Client ids
 
-This was decided after the client was written, so what remains:
+`IUser.id` and `ICity.id` are UUID strings. A city coming out of `/cities` has no
+`id` at all - it is not in the database yet - so `ICity` extends `Partial<IBaseEntity>`.
 
-- `IUser.id` and `ICity.id` — still `number`, must become `string`
-- `citiesApi`: `addCity` sends `city.id`, must send `city.geonamesId`
-- `CurrentWeatherCard` / `HourlyWeather` — query by `geonamesId`
-- `AddCityButton` / `CitiesRadioGroup` — compare by `geonamesId`
+Everything the client sends or queries by uses `geonamesId`, never `id`:
+`addCity`, `removeCity`, `/weather/current`, `/weather/hourly`, and the
+"is this city already a favorite" comparisons.

@@ -15,7 +15,7 @@ const AddCityButton: FC = () => {
 
   useEffect(() => {
     const cityIsAlreadyAdded: boolean = cities.some(
-      (city: ICity) => city.id === currentCity?.id
+      (city: ICity) => city.geonamesId === currentCity?.geonamesId
     );
 
     setCityAdded(cityIsAlreadyAdded);

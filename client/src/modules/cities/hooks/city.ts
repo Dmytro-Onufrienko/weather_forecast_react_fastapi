@@ -10,7 +10,7 @@ export const useAddCity = () => {
   const dispatch = useAppDispatch();
 
   return (city: ICity) => {
-    addCity(city.id)
+    addCity(city.geonamesId)
     dispatch(CitiesModule.actions.addCity(city));
   }
 }
@@ -32,7 +32,7 @@ export const useRemoveCity = () => {
   const dispatch = useAppDispatch();
 
   return (city: ICity) => {
-    removeCityQuery(city.id);
+    removeCityQuery(city.geonamesId);
     dispatch(CitiesModule.actions.removeCity(city));
   }
 }

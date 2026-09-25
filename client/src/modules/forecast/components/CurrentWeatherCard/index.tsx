@@ -10,7 +10,7 @@ import { FC } from "react";
 type CurrentWeatherCardProps = { city: ICity }
 
 const CurrentWeatherCard: FC<CurrentWeatherCardProps> = ({city}) => {
-  const { data: currentWeather, isLoading, isFetching } = useGetCurrentWeatherQuery(city.id);
+  const { data: currentWeather, isLoading, isFetching } = useGetCurrentWeatherQuery(city.geonamesId);
 
   return (
     <Card

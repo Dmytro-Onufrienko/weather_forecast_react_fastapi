@@ -13,7 +13,7 @@ import { getDaylieSortedForecast } from "../../helpers/parseDaylieForecast";
 type HourlyWeatherProps = { city: ICity }
 
 const HourlyWeather: FC<HourlyWeatherProps> = ({ city }) => {
-  const { data: forecast, isLoading, isFetching } = useGetDaylieForecastQuery(city.id);
+  const { data: forecast, isLoading, isFetching } = useGetDaylieForecastQuery(city.geonamesId);
   const [sortedWeather, setSortedWeather] = useState<Record<string, IWeatherData[]>>({});
   const [currentWeather, setCurrentWeather] = useState<IWeatherData[]>([]);
 
