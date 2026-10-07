@@ -27,6 +27,8 @@ def create_app() -> FastAPI:
     app.include_router(cities_router)
     app.include_router(forecast_router)
 
+    # testing stack
+
     @app.get("/health")
     async def health() -> dict[str, str]:
         return {"status": "ok", "environment": settings.environment}
